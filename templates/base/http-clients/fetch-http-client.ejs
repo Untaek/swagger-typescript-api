@@ -121,6 +121,10 @@ export class HttpClient<SecurityDataType = unknown> {
               property.forEach(element => {
                 append(formData, key, element)
               })
+            } else if (Array.isArray(property)) {
+              property.forEach((element) => {
+                append(formData, key, element)
+              })
             } else {
               append(formData, key, property)
             }
